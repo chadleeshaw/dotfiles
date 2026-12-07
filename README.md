@@ -9,7 +9,7 @@ Shell, editor, and tool configs for macOS.
 | `.zshrc` | Zsh interactive shell config (aliases, PATH, plugins, tools) |
 | `.zprofile` | Zsh login shell config (pipx, OrbStack) |
 | `.bash_profile` | Bash config (kept for reference, macOS uses zsh) |
-| `.gitconfig` | Global git identity with per-directory override for personal repos |
+| `.gitconfig` | Global git identity with per-directory override for personal repos; work email lives in untracked `~/.gitconfig.local` |
 | `.tmux.conf` | Tmux config |
 | `.vimrc` | Vim config (Pathogen, NERDTree, EasyMotion, Airline, fzf) |
 | `.zsh_secrets.template` | Template for `~/.zsh_secrets` — copy and fill in API keys |

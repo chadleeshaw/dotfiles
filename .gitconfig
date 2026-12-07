@@ -1,13 +1,12 @@
 [user]
 	name = Chad Shaw
-	email = chad.shaw@vivint.com
+[include]
+	path = ~/.gitconfig.local
 [includeIf "gitdir:~/src/chadleeshaw/"]
-	path = /Users/chad.shaw/.gitconfig-chadleeshaw
+	path = ~/.gitconfig-chadleeshaw
 [credential "https://github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
-[core]
-	excludesfile = /Users/chad.shaw/.gitignore_global

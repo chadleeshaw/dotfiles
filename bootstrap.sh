@@ -81,6 +81,16 @@ ln -sf "$DOTFILES/.gitconfig-chadleeshaw" ~/.gitconfig-chadleeshaw
 ln -sf "$DOTFILES/.tmux.conf"   ~/.tmux.conf
 echo "    Done."
 
+# Default git email lives outside the repo (included by .gitconfig)
+if [ ! -f ~/.gitconfig.local ]; then
+  printf "    Default git email (blank to skip): "
+  read -r GIT_EMAIL || GIT_EMAIL=""
+  if [ -n "$GIT_EMAIL" ]; then
+    printf '[user]\n\temail = %s\n' "$GIT_EMAIL" > ~/.gitconfig.local
+    echo "    Wrote ~/.gitconfig.local"
+  fi
+fi
+
 echo ""
 echo "==> Symlinking .config files..."
 mkdir -p ~/.config/starship ~/.config/ghostty ~/.config/git
