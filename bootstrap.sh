@@ -93,8 +93,9 @@ fi
 
 echo ""
 echo "==> Symlinking .config files..."
-mkdir -p ~/.config/starship ~/.config/ghostty ~/.config/git
+mkdir -p ~/.config/starship ~/.config/ghostty ~/.config/git ~/.config/zsh
 ln -sf "$DOTFILES/.config/starship/starship.toml" ~/.config/starship/starship.toml
+ln -sf "$DOTFILES/.config/zsh/fzf-preview.sh"      ~/.config/zsh/fzf-preview.sh
 ln -sf "$DOTFILES/.config/ghostty/config"         ~/.config/ghostty/config
 ln -sf "$DOTFILES/.config/git/ignore"             ~/.config/git/ignore
 rm -rf ~/.config/nvim

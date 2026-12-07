@@ -1,1 +1,10 @@
+# Warp terminal
+history
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Claude Code
 **/.claude/settings.local.json
