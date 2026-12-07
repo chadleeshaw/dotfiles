@@ -12,7 +12,7 @@ font-size = 18
 font-feature = -calt, -liga, -dlig
 
 # Theme
-theme = Catppuccin Mocha
+theme = Dracula
 
 # Scrollback (bytes, not lines; 10 MB is the ghostty default)
 scrollback-limit = 10000000
