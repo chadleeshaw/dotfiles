@@ -1,3 +1,0 @@
--- lspsaga.lua is intentionally unused.
--- Keymaps previously here have been moved to native vim.lsp / vim.diagnostic
--- in lsp/lspconfig.lua. lspsaga is no longer required.
