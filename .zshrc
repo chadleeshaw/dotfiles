@@ -12,9 +12,9 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk
 
 # History
 HISTFILE=~/.zsh_history
-HISTSIZE=50000
-SAVEHIST=50000
-setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+HISTSIZE=200000
+SAVEHIST=200000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
 
 # PATH (typeset -U drops duplicates)
 typeset -U path
@@ -40,15 +40,12 @@ if [ -d "$HOME/.grok/bin" ]; then
 fi
 
 # ── Plugins, fzf, prompt ─────────────────────────────────────
-export ZPLUG_HOME=/opt/homebrew/opt/zplug
-source $ZPLUG_HOME/init.zsh
-zplug 'wfxr/forgit'
-zplug load
+source /opt/homebrew/opt/forgit/share/forgit/forgit.plugin.zsh
 
 export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 export FZF_CTRL_T_OPTS="--preview '~/.config/zsh/fzf-preview.sh {}' --preview-window='right:60%:wrap' --bind='ctrl-/:toggle-preview'"
-[ -f ~/.zsh/.fzf.zsh ] && source ~/.zsh/.fzf.zsh
-[ -f ~/.zsh/zsh-autosuggestions.zsh ] && source ~/.zsh/zsh-autosuggestions.zsh
+source ~/.config/zsh/fzf.zsh
+source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 export STARSHIP_CONFIG=~/.config/starship/starship.toml
 eval "$(starship init zsh)"
@@ -80,7 +77,8 @@ bindkey '^o' _pi_zsh_widget
 
 # ── Aliases ──────────────────────────────────────────────────
 alias ls="eza --icons --group-directories-first"
-alias ll="eza --icons --group-directories-first -la"
+alias ll="eza -lah --git --icons=auto --group-directories-first"
+alias lt="eza -T -L 2 --git-ignore --icons=auto --group-directories-first"
 alias vi='nvim'
 alias vim='nvim'
 alias x='exit'
@@ -106,12 +104,13 @@ alias gr="GOOS=darwin GOARCH=arm64 go run"
 alias hcc="rm -rf $HOME/Library/Caches/helm/repository/* && rm -rf $HOME/Library/Caches/helmfile/*"
 alias yqsort='yq -i '\''sort_keys(..)'\'''
 alias cat='bat'
-alias kitchen="/opt/homebrew/opt/ruby/bin/bundle exec kitchen"
 
 # ── Completion ───────────────────────────────────────────────
 # After all fpath changes. -C skips the dump rebuild: after installing a
 # tool with completions, run `rm ~/.zcompdump*` once.
 autoload -Uz compinit && compinit -C
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' menu select
 
 # kubectl completion is cached; regenerated when kubectl is upgraded
 _kc=~/.cache/zsh/kubectl-completion.zsh
@@ -121,6 +120,9 @@ fi
 source $_kc
 unset _kc
 compdef kubecolor=kubectl
+
+# zoxide: `z <part-of-path>` jumps, `zi` picks with fzf. Needs compinit first.
+eval "$(zoxide init zsh)"
 
 # ── Must stay last ───────────────────────────────────────────
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

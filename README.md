@@ -11,9 +11,9 @@ Shell, editor, and tool configs for macOS.
 | `.bash_profile` | Bash config (kept for reference, macOS uses zsh) |
 | `.gitconfig` | Global git identity with per-directory override for personal repos; work email lives in untracked `~/.gitconfig.local` |
 | `.tmux.conf` | Tmux config |
-| `.vimrc` | Vim config (Pathogen, NERDTree, EasyMotion, Airline, fzf) |
 | `.zsh_secrets.template` | Template for `~/.zsh_secrets` — copy and fill in API keys |
 | `.config/starship/starship.toml` | Starship prompt config |
+| `.config/zsh/` | fzf setup (`fzf.zsh`) and its preview script |
 | `.config/nvim/` | Neovim config (Lazy.nvim, Dracula theme, LSP, nvim-lint) |
 | `.config/ghostty/config` | Ghostty terminal config |
 | `.config/git/ignore` | Global gitignore |
@@ -70,6 +70,9 @@ ln -sf $(pwd)/.tmux.conf ~/.tmux.conf
 
 # .config files
 ln -sf $(pwd)/.config/starship/starship.toml ~/.config/starship/starship.toml
+mkdir -p ~/.config/zsh
+ln -sf $(pwd)/.config/zsh/fzf.zsh ~/.config/zsh/fzf.zsh
+ln -sf $(pwd)/.config/zsh/fzf-preview.sh ~/.config/zsh/fzf-preview.sh
 ln -sf $(pwd)/.config/ghostty/config ~/.config/ghostty/config
 ln -sf $(pwd)/.config/git/ignore ~/.config/git/ignore
 ln -sf $(pwd)/.config/nvim ~/.config/nvim

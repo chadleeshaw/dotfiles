@@ -4,7 +4,7 @@ f=$1
 bat_fallback() { bat --color=always --style=numbers,changes --line-range=:200 "$f" 2>/dev/null || cat "$f"; }
 
 if [ -d "$f" ]; then
-  eza --icons --tree --level=2 --color=always "$f"
+  eza --icons --group-directories-first --tree --level=2 --color=always "$f"
   exit
 fi
 
