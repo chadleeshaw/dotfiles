@@ -60,6 +60,11 @@ keymap.set("n", "<leader>tp", ":tabp<CR>") --  go to previous tab
 -- vim-maximizer
 keymap.set("n", "<leader>sm", ":MaximizerToggle<CR>") -- toggle split window maximization
 
+-- ReplaceWithRegister on gs, leaving gr for LSP references
+keymap.set("n", "gs", "<Plug>ReplaceWithRegisterOperator")
+keymap.set("n", "gss", "<Plug>ReplaceWithRegisterLine")
+keymap.set("x", "gs", "<Plug>ReplaceWithRegisterVisual")
+
 -- nvim-tree
 keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>") -- toggle file explorer
 

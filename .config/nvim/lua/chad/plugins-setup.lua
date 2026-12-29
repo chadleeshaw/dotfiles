@@ -29,7 +29,7 @@ require("lazy").setup({
     -- surround selections with characters
     "tpope/vim-surround",
 
-    -- replace with register contents (gr + motion)
+    -- replace with register contents (gs + motion)
     "inkarkat/vim-ReplaceWithRegister",
 
     -- commenting with gc

@@ -44,7 +44,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         keymap.set("n", "gD", vim.lsp.buf.declaration, opts) -- go to declaration
         keymap.set("n", "gd", vim.lsp.buf.definition, opts) -- go to definition
         keymap.set("n", "gi", vim.lsp.buf.implementation, opts) -- go to implementation
-        keymap.set("n", "gr", vim.lsp.buf.references, opts) -- show references
+        keymap.set("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { nowait = true })) -- show references
         keymap.set("n", "K", vim.lsp.buf.hover, opts) -- hover docs
 
         -- code actions
